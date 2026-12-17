@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- PRESENTATION TOPIC 2: RESPONSIVE DESIGN
+         Allows the website to adjust to different screen sizes. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title displayed on the browser tab -->
+    <title>Campus Quest | CSUN</title>
+
+    <!-- Connect the external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         WEBSITE HEADER
+         ========================================== -->
+
+    <header>
+        <h1>Campus Quest</h1>
+        <p>CSUN Campus Map Challenge</p>
+    </header>
+
+    <!-- ==========================================
+         GAME STATISTICS
+         Displays the current score, timer and high score.
+         JavaScript updates these values during the game.
+         ========================================== -->
+
+    <section class="stats">
+
+        <!-- Current score -->
+        <div class="stat-card">
+            <h3>Score</h3>
+            <span id="score">0 / 5</span>
+        </div>
+
+        <!-- Elapsed game time -->
+        <div class="stat-card">
+            <h3>Time</h3>
+            <span id="timer">00:00</span>
+        </div>
+
+        <!-- PRESENTATION TOPIC 3: HIGH SCORE
+             Displays the best score saved in localStorage. -->
+        <div class="stat-card">
+            <h3>High Score</h3>
+            <span id="high-score">0 / 5</span>
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+         PRESENTATION TOPIC 1: HTML AND CSS PAGE LAYOUT
+
+         The main container holds two sections:
+         1. Quiz panel on the left.
+         2. Google Maps panel on the right.
+
+         CSS Grid controls their size and positioning.
+         Media queries stack them on smaller screens.
+         ========================================== -->
+
+    <main class="game-container">
+
+        <!-- LEFT PANEL: QUIZ INFORMATION -->
+        <section class="quiz-panel">
+
+            <!-- Displays the current question number -->
+            <p id="progress">Question 1 of 5</p>
+
+            <!-- JavaScript updates the building name
+                 as the player progresses through the quiz. -->
+            <h2 id="question">Where is the Black House?</h2>
+
+            <!-- Instructions for the player -->
+            <p class="instructions">
+                Double-click the correct location on the map.
+            </p>
+
+            <!-- PRESENTATION TOPIC 4: ANIMATION EFFECTS
+                 Displays animated correct or incorrect feedback.
+                 JavaScript changes the message and CSS class. -->
+            <div id="feedback"></div>
+
+            <!-- Displays previously answered questions -->
+            <h3>Answer History</h3>
+            <ul id="answer-history"></ul>
+
+            <!-- Displays the final score and game results
+                 after all five questions are completed. -->
+            <div id="results"></div>
+
+            <!-- Restarts the quiz without reloading the page -->
+            <button id="restart-btn">Restart Quiz</button>
+
+        </section>
+
+        <!-- RIGHT PANEL: GOOGLE MAPS -->
+        <section class="map-panel">
+
+            <!-- Google Maps is generated inside this element
+                 by the initMap() function in script.js. -->
+            <div id="map"></div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         WEBSITE FOOTER
+         ========================================== -->
+
+    <footer>
+        <p>Cosette Espino | COMP 484 | Project 4</p>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT AND GOOGLE MAPS API
+         ========================================== -->
+
+    <!-- Connect our external JavaScript file.
+         This contains the map configuration, quiz logic,
+         scoring, timer, high score and animations. -->
+    <script src="script.js"></script>
+
+    <!-- Load the Google Maps JavaScript API.
+
+         key: Authorizes our application to use Google Maps.
+
+         loading=async: Loads the API asynchronously.
+
+         callback=initMap: Runs the initMap() function
+         once the Google Maps API finishes loading. -->
+
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBdSvrI1Z7uqQI3LhEtUFYNDynIijazSts&loading=async&callback=initMap">
+    </script>
+
+</body>
+
+</html>

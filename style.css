@@ -1,0 +1,386 @@
+/* ==========================================
+   GLOBAL COLORS AND STYLING
+   CSS variables allow us to reuse colors
+   consistently throughout the website.
+   ========================================== */
+
+:root {
+    --red: #CE1126;
+    --charcoal: #252525;
+    --cream: #F7F5F2;
+    --white: #FFFFFF;
+    --green: #39855B;
+}
+
+/* Include padding and borders in element dimensions */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+}
+
+
+/* ==========================================
+   WEBSITE HEADER
+   ========================================== */
+
+header {
+    background-color: var(--charcoal);
+    color: var(--white);
+    padding: 24px;
+    text-align: center;
+    border-bottom: 5px solid var(--red);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #DDDDDD;
+}
+
+
+/* ==========================================
+   GAME STATISTICS
+   CSS Grid creates three equal columns for
+   the score, timer and high score cards.
+   ========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.stat-card {
+    background-color: var(--white);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #0000000D;
+}
+
+.stat-card h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #777777;
+}
+
+.stat-card span {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   PRESENTATION TOPIC 1:
+   PAGE LAYOUT WITH HTML AND CSS
+
+   CSS Grid creates two side-by-side columns.
+   1fr gives the quiz panel one share of space.
+   2fr gives the map panel two shares of space.
+   ========================================== */
+
+.game-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* LEFT PANEL: Quiz information */
+
+.quiz-panel {
+    min-width: 0;
+    background-color: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0000000D;
+}
+
+#progress {
+    color: #777777;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#question {
+    color: var(--red);
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.instructions {
+    color: #666666;
+    line-height: 1.6;
+}
+
+
+/* RIGHT PANEL: Google Maps */
+
+.map-panel {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #E5E7E2;
+}
+
+/* Google Maps requires an explicit height.
+   Width of 100% allows it to fill its container. */
+
+#map {
+    width: 100%;
+    height: 600px;
+}
+
+
+/* ==========================================
+   ANSWER FEEDBACK
+   JavaScript will apply the correct or
+   incorrect class based on the player's answer.
+   ========================================== */
+
+#feedback {
+    padding: 12px;
+    margin: 16px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Hide the feedback box when it has no message */
+#feedback:empty {
+    display: none;
+}
+
+/* Green feedback for correct answers */
+.correct {
+    background-color: #E5F4EA;
+    color: var(--green);
+}
+
+/* Red feedback for incorrect answers */
+.incorrect {
+    background-color: #FDE8E8;
+    color: var(--red);
+}
+
+
+/* ==========================================
+   ANSWER HISTORY
+   Displays the player's previous answers.
+   ========================================== */
+
+#answer-history {
+    list-style: none;
+    padding: 0;
+}
+
+#answer-history li {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   FINAL GAME RESULTS
+   ========================================== */
+
+#results {
+    margin: 20px 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   RESTART BUTTON
+   A CSS transition smoothly changes the
+   button color when the mouse hovers over it.
+   ========================================== */
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--charcoal);
+    color: var(--white);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--red);
+}
+
+
+/* ==========================================
+   PRESENTATION TOPIC 4: ANIMATION EFFECTS
+
+   Keyframes define how an element changes
+   throughout an animation.
+   ========================================== */
+
+/* Correct answer animation:
+   Briefly enlarges the feedback box. */
+
+@keyframes correctPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Incorrect answer animation:
+   Moves the feedback box from side to side. */
+
+@keyframes incorrectShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+/* Play the pulse animation for correct answers */
+#feedback.correct {
+    animation: correctPulse 0.4s ease;
+}
+
+/* Play the shake animation for incorrect answers */
+#feedback.incorrect {
+    animation: incorrectShake 0.4s ease;
+}
+
+
+/* ==========================================
+   WEBSITE FOOTER
+   ========================================== */
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   PRESENTATION TOPIC 2: RESPONSIVE DESIGN
+
+   Media queries apply different CSS rules
+   depending on the browser window size.
+
+   The layout changes without changing the
+   map's navigation restrictions in JavaScript.
+   ========================================== */
+
+
+/* TABLET AND SMALLER WINDOW SIZES
+   When the screen is 900px or smaller,
+   stack the quiz and map into one column. */
+
+@media (max-width: 900px) {
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 500px;
+    }
+}
+
+
+/* MOBILE SCREEN SIZES
+   When the screen is 480px or smaller,
+   reduce spacing, font sizes and map height. */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .stats {
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .stat-card {
+        padding: 12px 6px;
+    }
+
+    .stat-card span {
+        font-size: 20px;
+    }
+
+    .game-container {
+        padding: 0 12px;
+    }
+
+    .quiz-panel {
+        padding: 16px;
+    }
+
+    #question {
+        font-size: 24px;
+    }
+
+    #map {
+        height: 400px;
+    }
+}
+
+
+/* ACCESSIBILITY
+   Disable decorative animations for users
+   who prefer reduced motion. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #feedback.correct,
+    #feedback.incorrect {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}
